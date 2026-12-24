@@ -1,4 +1,5 @@
 ﻿using AutoEvent.API;
+using InventorySystem.Items;
 using LabApi.Events.Arguments.PlayerEvents;
 using MEC;
 using PlayerStatsSystem;

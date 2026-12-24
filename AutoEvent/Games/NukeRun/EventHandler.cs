@@ -7,10 +7,9 @@ namespace AutoEvent.Games.NukeRun;
 
 public class EventHandler(Plugin plugin)
 {
-    public static void OnAnnoucingScpTermination(CassieAnnouncingEventArgs ev)
+    public static void OnAnnoucingScpTermination(CassieQueuingScpTerminationEventArgs ev)
     {
-        if (ev.Words.Contains("SCP") && ev.Words.Contains("CONTAINED"))
-            ev.IsAllowed = false;
+        ev.IsAllowed = false;
     }
 
     public void OnJoined(PlayerJoinedEventArgs ev)

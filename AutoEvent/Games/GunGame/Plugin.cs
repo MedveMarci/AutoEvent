@@ -3,6 +3,7 @@ using System.Linq;
 using AutoEvent.API;
 using AutoEvent.API.Enums;
 using AutoEvent.Interfaces;
+using InventorySystem.Items;
 using LabApi.Events.Handlers;
 using LabApi.Features.Wrappers;
 using MEC;
@@ -138,6 +139,9 @@ public class Plugin : Event<Config, Translation>, IEventSound, IEventMap
 
     protected override void OnFinished()
     {
+        Player gunGameWinner = _winner ?? PlayerStats.Where(r => r.Key is { IsReady: true, IsAlive: true }).OrderByDescending(r => r.Value.Kill).Select(r => r.Key).FirstOrDefault() ?? Player.ReadyList.FirstOrDefault(r => r.IsAlive);
+        SetWinners(gunGameWinner == null ? [] : [gunGameWinner]);
+
         if (_winner != null)
         {
             string text = Translation.Winner.Replace("{name}", Name).Replace("{winner}", _winner.Nickname);

@@ -138,6 +138,10 @@ public class Plugin : Event<Config, Translation>, IEventSound, IEventMap
         string text;
         string musicName = "HumanWin.ogg";
 
+        SetWinners(Player.ReadyList.Count(r => r.IsHuman) == 0
+            ? Player.ReadyList.Where(r => r.IsSCP)
+            : Player.ReadyList.Where(r => r.IsHuman));
+
         if (Player.ReadyList.Count(r => r.IsHuman) == 0)
         {
             text = Translation.SurvivalZombieWin;

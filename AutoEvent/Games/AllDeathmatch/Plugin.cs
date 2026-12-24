@@ -170,6 +170,12 @@ public class Plugin : Event<Configs.Config, Translation>, IEventMap, IEventSound
     protected override void OnFinished()
     {
         string time = $"{EventTime.Minutes:00}:{EventTime.Seconds:00}";
+        Player best = Winner ?? Player.ReadyList
+            .Where(r => TotalKills.ContainsKey(r.NetworkId))
+            .OrderByDescending(r => TotalKills[r.NetworkId])
+            .FirstOrDefault();
+        SetWinners(best == null ? [] : [best]);
+
         foreach (Player player in Player.ReadyList)
         {
             string text = string.Empty;

@@ -3,6 +3,7 @@ using AutoEvent.API;
 using AutoEvent.ApiFeatures;
 using AutoEvent.Games.CounterStrike.Features;
 using CustomPlayerEffects;
+using InventorySystem.Items;
 using LabApi.Events.Arguments.PlayerEvents;
 using LabApi.Features.Wrappers;
 using Mirror;

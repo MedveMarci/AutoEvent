@@ -76,7 +76,7 @@ The release only contains the AutoEvent DLLs. Download the dependencies from the
 |------------------------------------------------------------------------|----------|----------------------------------------------------------------|
 | [Harmony](https://github.com/pardeike/Harmony)                         | Yes      | `0Harmony.dll` (.NET Framework 4.8 build)                      |
 | [LabApiExtensions](https://github.com/KadavasKingdom/LabApiExtensions) | No*      | `LabApiExtensions.dll` (*required for Among Us)                |
-| [ProjectMER](https://github.com/Michal78900/ProjectMER)                | Yes      | `ProjectMER.dll`, map/schematic loading                        |
+| [MapEditorReborn](https://github.com/Michal78900/MapEditorReborn)                | Yes      | `MER.dll`, map/schematic loading                        |
 | [RadioMenuAPI](https://github.com/MedveMarci/RadioMenuAPI)             | No*      | `RadioMenuAPI.dll` (*required for Among Us and AutoEvent.Vote) |
 | [SecretLabNAudio](https://github.com/Axwabo/SecretLabNAudio)           | Yes      | `SecretLabNAudio.zip`, music playback                          |
 
@@ -86,7 +86,7 @@ The release only contains the AutoEvent DLLs. Download the dependencies from the
 
 1. Download `AutoEvent.dll` from the [latest release](https://github.com/MedveMarci/AutoEvent/releases/latest), and
    the [dependencies](#dependencies) from their own releases
-2. Place `AutoEvent.dll`, `RadioMenuAPI.dll`, `LabApiExtensions.dll`, `ProjectMER.dll` in:
+2. Place `AutoEvent.dll`, `RadioMenuAPI.dll`, `LabApiExtensions.dll`, `MER.dll` in:
     - Windows: `%AppData%\SCP Secret Laboratory\LabAPI\plugins\global\`
     - Linux: `~/.config/SCP Secret Laboratory/LabAPI/plugins/global/`
 3. Place `0Harmony.dll` in:
@@ -126,5 +126,5 @@ See the full [Installation Guide](https://github.com/MedveMarci/AutoEvent/blob/m
 - Early development help by **Alexander666**
 - Command code by **art15**
 - Support by **Sakred_**
-- Map plugin [ProjectMER](https://github.com/Michal78900/ProjectMER) by **Michal78900**
+- Map plugin [MapEditorReborn](https://github.com/Michal78900/MapEditorReborn) by **Michal78900**
 - Audio plugin [SecretLabNAudio](https://github.com/Axwabo/SecretLabNAudio) by **Axwabo**

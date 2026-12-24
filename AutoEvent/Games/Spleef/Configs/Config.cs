@@ -4,6 +4,7 @@ using AutoEvent.API;
 using AutoEvent.API.Enums;
 using AutoEvent.Interfaces;
 using CustomPlayerEffects;
+using InventorySystem.Items;
 using PlayerRoles;
 using UnityEngine;
 

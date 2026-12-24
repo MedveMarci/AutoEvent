@@ -68,7 +68,7 @@ available_maps:
 | Field         | Description                                                     |
 |---------------|-----------------------------------------------------------------|
 | `chance`      | Relative chance this map is selected when multiple are listed   |
-| `map_name`    | Name of the schematic folder inside `AutoEvent/Schematics/`     |
+| `map_name`    | Name of the schematic folder inside `AutoEvent/Schematics/MapEditorReborn/` |
 | `position`    | X/Y/Z world coordinates where the map spawns                    |
 | `rotation`    | X/Y/Z rotation of the map                                       |
 | `scale`       | X/Y/Z scale of the map                                          |

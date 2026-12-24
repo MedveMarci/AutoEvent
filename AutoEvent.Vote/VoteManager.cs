@@ -4,6 +4,7 @@ using System.Linq;
 using AutoEvent.API;
 using AutoEvent.Interfaces;
 using AutoEvent.Vote.ApiFeatures;
+using InventorySystem.Items;
 using LabApi.Features.Wrappers;
 using MEC;
 using PlayerRoles;

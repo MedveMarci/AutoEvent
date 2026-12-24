@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using InventorySystem.Items;
+using System.Collections.Generic;
 using System.ComponentModel;
 using AutoEvent.API;
 using AutoEvent.Interfaces;

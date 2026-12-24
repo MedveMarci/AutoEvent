@@ -57,7 +57,7 @@ internal class EventHandler : CustomEventsHandler
 
         if (ev.FirearmItem.Base.TryGetModule(out MagazineModule module))
         {
-            if (ev.FirearmItem is ParticleDisruptorItem particleDisruptor)
+            if (ev.FirearmItem is ParticleDisruptorFirearm particleDisruptor)
             {
                 particleDisruptor.StoredAmmo = module.AmmoMax;
                 return;

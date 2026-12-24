@@ -15,15 +15,16 @@ using AutoEvent.Games.AmongUs.Skeld;
 using AutoEvent.Integrations.MapEditor;
 using AutoEvent.Interfaces;
 using CustomPlayerEffects;
+using InventorySystem.Items;
 using LabApi.Events.Handlers;
 using LabApi.Features.Wrappers;
 using LabApiExtensions.FakeExtension;
 using MEC;
 using Mirror;
 using NorthwoodLib.Pools;
-using ProjectMER.Features.Extensions;
-using ProjectMER.Features.Objects;
-using ProjectMER.Features.Serializable.Schematics;
+using MER.Features.Extensions;
+using MER.Features.Objects;
+using MER.Features.Serializable.Schematics;
 using RadioMenuAPI;
 using UnityEngine;
 using Extensions = AutoEvent.API.Extensions;
@@ -573,6 +574,7 @@ public class Plugin : Event<Configs.Config, Translation>, IEventMap, IPlayerCoun
 
     protected override void OnFinished()
     {
+        SetWinners(Result == Translation.CrewmateWin ? Crewmates : Impostors);
         Extensions.ServerBroadcast(Result, 10);
     }
 

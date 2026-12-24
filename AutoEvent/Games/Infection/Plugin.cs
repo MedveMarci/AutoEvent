@@ -167,6 +167,10 @@ public class Plugin : Event<Config, Translation>, IEventSound, IEventMap
             //nothing
         }
 
+        SetWinners(Player.ReadyList.Count(r => r.Role == roleType) == 0
+            ? Player.ReadyList.Where(r => r.IsAlive && r.IsSCP)
+            : Player.ReadyList.Where(r => r.Role == roleType));
+
         Extensions.ServerBroadcast(Player.ReadyList.Count(r => r.Role == roleType) == 0 ? Translation.Win.Replace("{time}", $"{EventTime.Minutes:00}:{EventTime.Seconds:00}") : Translation.Lose.Replace("{time}", $"{EventTime.Minutes:00}:{EventTime.Seconds:00}"), 10);
     }
 }

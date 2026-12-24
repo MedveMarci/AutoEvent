@@ -15,11 +15,34 @@ internal static class SchematicManager
 
     private static readonly HttpClient HttpClient = new();
 
-    private static string SchematicsPath =>
-        Path.Combine(AutoEvent.Singleton.Config.SchematicsDirectoryPath, "ProjectMER");
+    internal static string SchematicsPath =>
+        Path.Combine(AutoEvent.Singleton.Config.SchematicsDirectoryPath, "MapEditorReborn");
 
     private static string VersionsFilePath =>
         Path.Combine(AutoEvent.Singleton.Config.SchematicsDirectoryPath, VersionsFileName);
+
+    internal static void MoveProjectMerFolder()
+    {
+        string oldPath = Path.Combine(AutoEvent.Singleton.Config.SchematicsDirectoryPath, "ProjectMER");
+        if (!Directory.Exists(oldPath))
+            return;
+
+        if (Directory.Exists(SchematicsPath))
+        {
+            LogManager.Warn($"[SchematicManager] Both '{oldPath}' and '{SchematicsPath}' exist. Only the second one is used; move your own schematics there and delete the first one.");
+            return;
+        }
+
+        try
+        {
+            Directory.Move(oldPath, SchematicsPath);
+            LogManager.Info($"[SchematicManager] Moved the schematics from '{oldPath}' to '{SchematicsPath}'.");
+        }
+        catch (Exception ex)
+        {
+            LogManager.Error($"[SchematicManager] Could not move '{oldPath}' to '{SchematicsPath}', move it manually: {ex.Message}");
+        }
+    }
 
     internal static void CheckSchematicUpdates()
     {
@@ -176,7 +199,7 @@ internal static class SchematicManager
         foreach (string dir in Directory.GetDirectories(oldRoot))
         {
             string name = Path.GetFileName(dir);
-            if (name.Equals("ProjectMER", StringComparison.OrdinalIgnoreCase))
+            if (name.Equals("MapEditorReborn", StringComparison.OrdinalIgnoreCase) || name.Equals("ProjectMER", StringComparison.OrdinalIgnoreCase))
                 continue;
 
             string dest = Path.Combine(SchematicsPath, name);
@@ -202,7 +225,7 @@ internal static class SchematicManager
 
         SaveLocalVersions(versions);
 
-        LogManager.Info("[SchematicManager] Migration complete.\n" + $"Moved {movedApi + movedCustom} schematic(s) to Schematics/ProjectMER/.\n" + $"{movedApi} API schematic(s) will now be updated,\n" + $"{movedCustom} custom schematic(s) were preserved as-is." + (failed > 0 ? $"\n{failed} failed to move (see above)." : ""));
+        LogManager.Info("[SchematicManager] Migration complete.\n" + $"Moved {movedApi + movedCustom} schematic(s) to Schematics/MapEditorReborn/.\n" + $"{movedApi} API schematic(s) will now be updated,\n" + $"{movedCustom} custom schematic(s) were preserved as-is." + (failed > 0 ? $"\n{failed} failed to move (see above)." : ""));
     }
 
     private static List<SchematicEntry> FetchManifest()

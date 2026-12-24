@@ -5,6 +5,7 @@ using AutoEvent.API;
 using AutoEvent.API.Enums;
 using AutoEvent.ApiFeatures;
 using AutoEvent.Interfaces;
+using InventorySystem.Items;
 using LabApi.Events.Handlers;
 using LabApi.Features.Wrappers;
 using MEC;

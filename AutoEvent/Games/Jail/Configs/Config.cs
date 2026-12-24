@@ -3,6 +3,7 @@ using System.ComponentModel;
 using AutoEvent.API;
 using AutoEvent.Interfaces;
 using CustomPlayerEffects;
+using InventorySystem.Items;
 using PlayerRoles;
 
 namespace AutoEvent.Games.Jail;

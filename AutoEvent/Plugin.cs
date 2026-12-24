@@ -33,7 +33,7 @@ public class AutoEvent : Plugin<Config>
     public override string Description =>
         "A plugin that allows you to play mini-games in SCP:SL. It includes a variety of games such as Spleef, Lava, Hide and Seek, Knives, and more. Each game has its own unique mechanics and rules, providing a fun and engaging experience for players.";
 
-    public override Version Version => new(10, 3, 0);
+    public override Version Version => new(11, 0, 0, 1);
 
     public override Version RequiredApiVersion => new(LabApiProperties.CompiledVersion);
 
@@ -48,6 +48,8 @@ public class AutoEvent : Plugin<Config>
 
         try
         {
+            MapSystemIntegration.Detect();
+
             if (!DependencyManager.ValidateCore())
             {
                 LogManager.Error("AutoEvent cannot load because a required dependency is missing (see above).");
@@ -67,8 +69,6 @@ public class AutoEvent : Plugin<Config>
             FriendlyFireSystem.IsFriendlyFireEnabledByDefault = Server.FriendlyFire;
             FriendlyFireSystem.IsFriendlyFireDetectorPausedByDefault = FriendlyFireConfig.PauseDetector;
             SpawnProtectionSystem.IsSpawnProtectionEnabledByDefault = ConfigFile.ServerConfig.GetBool("spawn_protect_enabled");
-
-            MapSystemIntegration.Detect();
 
             try
             {
@@ -93,6 +93,7 @@ public class AutoEvent : Plugin<Config>
                 LogManager.Error($"An error has occured while trying to initialize directories.\n{e}");
             }
 
+            SchematicManager.MoveProjectMerFolder();
             MusicManager.ExtractMissing(Config.MusicDirectoryPath);
 
             InternalEventManager = new EventManager();

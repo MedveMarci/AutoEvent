@@ -543,7 +543,7 @@ public static class AutoRunManager
     {
         Round.IsLocked = true;
         DeadmanSwitch.IsDeadmanSwitchEnabled = false;
-        Decontamination.Status = DecontaminationController.DecontaminationStatus.Disabled;
+        Decontamination.Status = DecontaminationStatus.Disabled;
         SetWavesPaused(true);
     }
 

@@ -6,6 +6,7 @@ using AutoEvent.API;
 using AutoEvent.API.Enums;
 using AutoEvent.Games.CounterStrike.Features;
 using AutoEvent.Interfaces;
+using InventorySystem.Items;
 using LabApi.Events.Handlers;
 using LabApi.Features.Wrappers;
 using MEC;
@@ -160,6 +161,14 @@ public class Plugin : Event<Config, Translation>, IEventMap, IEventSound
     {
         int ctCount = Player.ReadyList.Count(r => r.IsNTF);
         int tCount = Player.ReadyList.Count(r => r.IsChaos);
+
+        bool terroristsWon = BombState == BombState.Exploded || (ctCount == 0 && tCount > 0) || (ctCount == 0 && tCount == 0 && BombState == BombState.Planted);
+        bool counterWon = BombState == BombState.Defused || (tCount == 0 && ctCount > 0);
+        SetWinners(terroristsWon
+            ? Player.ReadyList.Where(r => r.IsChaos)
+            : counterWon
+                ? Player.ReadyList.Where(r => r.IsNTF)
+                : []);
 
         return !(RoundTime.TotalSeconds > 0 && ctCount > 0 && (tCount > 0 || BombState == BombState.Planted));
     }

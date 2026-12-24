@@ -4,10 +4,10 @@ using AutoEvent.ApiFeatures;
 using LabApi.Features.Wrappers;
 using Mirror;
 using PlayerRoles;
-using ProjectMER.Features;
-using ProjectMER.Features.Objects;
-using ProjectMER.Features.Serializable;
-using ProjectMER.Features.Serializable.Schematics;
+using MER.Features;
+using MER.Features.Objects;
+using MER.Features.Serializable;
+using MER.Features.Serializable.Schematics;
 using UnityEngine;
 using PrimitiveObjectToy = AdminToys.PrimitiveObjectToy;
 

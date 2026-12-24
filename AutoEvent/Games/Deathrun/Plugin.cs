@@ -176,6 +176,10 @@ public class Plugin : Event<Config, Translation>, IEventMap
 
     protected override void OnFinished()
     {
+        SetWinners(AliveRunners == 0
+            ? Deaths.Where(d => d != null && d.IsAlive)
+            : Player.ReadyList.Where(r => r.IsAlive && !Deaths.Contains(r)));
+
         string text = AliveRunners == 0 ? Translation.DeathWinBroadcast.Replace("{name}", Name) : Translation.RunnerWinBroadcast.Replace("{name}", Name);
 
         Extensions.ServerBroadcast(text, 10);

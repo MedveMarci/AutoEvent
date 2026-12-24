@@ -1,5 +1,7 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using AutoEvent.API.Enums;
+using AutoEvent.ApiFeatures;
 using AutoEvent.Interfaces;
 
 namespace AutoEvent.API;
@@ -15,6 +17,24 @@ public static class EventManager
     public static int Count => Core?.Count ?? 0;
 
     public static bool IsMerLoaded => Core?.IsMerLoaded ?? false;
+    
+    public static event Action<string, IReadOnlyList<string>, int> EventFinished;
+
+    internal static void RaiseEventFinished(Event ev, IReadOnlyList<string> winnerUserIds, int players)
+    {
+        Action<string, IReadOnlyList<string>, int> handlers = EventFinished;
+        if (handlers == null) return;
+
+        foreach (Delegate handler in handlers.GetInvocationList())
+            try
+            {
+                ((Action<string, IReadOnlyList<string>, int>)handler)(ev.CommandName, winnerUserIds, players);
+            }
+            catch (Exception e)
+            {
+                LogManager.Error($"An EventFinished handler failed.\n{e}");
+            }
+    }
 
     public static EventRegistrationResult RegisterEvent(Event ev)
     {

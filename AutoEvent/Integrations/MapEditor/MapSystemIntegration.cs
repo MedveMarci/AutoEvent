@@ -1,3 +1,4 @@
+using System;
 using System.Linq;
 using LabApi.Loader;
 
@@ -14,6 +15,6 @@ internal static class MapSystemIntegration
 
     public static void Detect()
     {
-        IsProjectMerLoaded = PluginLoader.Plugins.Any(x => x.Key.Name.ToLower().Contains("projectmer"));
+        IsProjectMerLoaded = PluginLoader.Plugins.Any(x => x.Key.Name.Equals("MER", StringComparison.OrdinalIgnoreCase));
     }
 }

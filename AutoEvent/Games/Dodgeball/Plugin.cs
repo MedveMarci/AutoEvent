@@ -174,6 +174,9 @@ public class Plugin : Event<Config, Translation>, IEventMap, IEventSound
         int sciCount = Player.ReadyList.Count(r => r.Role == RoleTypeId.Scientist);
         string text = string.Empty;
 
+        if ((classDCount < 1 && sciCount < 1) || (classDCount > 0 && sciCount > 0))
+            SetWinners([]);
+
         if (classDCount < 1 && sciCount < 1)
             text = Translation.AllDied.Replace("{name}", Name).Replace("{time}", time);
         else if (classDCount < 1)

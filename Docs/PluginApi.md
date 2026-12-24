@@ -14,7 +14,7 @@ AutoEvent provides a clean API for building mini-games. Each event is a self-con
 - Register custom events from external plugins
 - Full event lifecycle management (startup, countdown, game loop, cleanup)
 - YAML-based config and multi-language translation support
-- Map loading via ProjectMER schematics
+- Map loading via MapEditorReborn schematics
 - Background music via SecretLabNAudio or AudioPlayerAPI (determined by which DLL variant is installed)
 - Loadout system for role, item, health, and effect assignment
 
@@ -76,7 +76,7 @@ public class MyTranslation : EventTranslation { }
 
 ### 2. Adding Map Support
 
-Implement `IEventMap` to automatically spawn a schematic via ProjectMER:
+Implement `IEventMap` to automatically spawn a schematic via MapEditorReborn:
 
 ```csharp
 using AutoEvent.Interfaces;
@@ -94,7 +94,7 @@ public class MyEvent : Event<MyConfig, MyTranslation>, IEventMap
 ```
 
 The map is spawned before `OnStart()` and despawned during cleanup automatically.
-Uses [ProjectMER](https://github.com/Michal78900/ProjectMER) for schematic loading.
+Uses [MapEditorReborn](https://github.com/Michal78900/MapEditorReborn) for schematic loading.
 
 ### 3. Adding Audio Support
 
@@ -215,7 +215,7 @@ var currentEvent = EventManager.CurrentEvent;
 // Get all registered events
 var allEvents = EventManager.Events;
 
-// Check if ProjectMER is loaded
+// Check if MapEditorReborn is loaded
 if (EventManager.IsMerLoaded)
 {
     // Can use IEventMap events
@@ -231,7 +231,7 @@ if (EventManager.IsMerLoaded)
 | `AlreadyRegistered`        | An event with the same command name already exists |
 | `NotFound`                 | (Unregister only) Event not found in registry      |
 | `CannotUnregisterInternal` | Cannot unregister built-in AutoEvent events        |
-| `MissingProjectMer`        | Event requires maps but ProjectMER is not loaded   |
+| `MissingProjectMer`        | Event requires maps but MapEditorReborn is not loaded   |
 
 ---
 
@@ -553,7 +553,7 @@ public class HotPotatoTranslation : EventTranslation { }
 
 - `EventIsNull` — pass a valid event instance
 - `AlreadyRegistered` — another event uses the same command name
-- `MissingProjectMer` — event uses `IEventMap` but ProjectMER is not installed
+- `MissingProjectMer` — event uses `IEventMap` but MapEditorReborn is not installed
 
 **Event doesn't appear in `ev list`:**
 

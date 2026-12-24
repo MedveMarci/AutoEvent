@@ -1,4 +1,5 @@
 using AutoEvent.API;
+using InventorySystem.Items;
 using LabApi.Features.Wrappers;
 using PlayerRoles;
 using UnityEngine;

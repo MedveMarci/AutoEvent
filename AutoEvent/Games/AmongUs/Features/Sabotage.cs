@@ -3,6 +3,7 @@ using System.Linq;
 using AutoEvent.ApiFeatures;
 using AutoEvent.Games.AmongUs.Enums;
 using CustomPlayerEffects;
+using InventorySystem.Items;
 using LabApi.Features.Wrappers;
 using MEC;
 using RadioMenuAPI;

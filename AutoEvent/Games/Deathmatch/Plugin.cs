@@ -113,6 +113,7 @@ public class Plugin : Event<Config, Translation>, IEventMap, IEventSound
     {
         // The round can also end because a whole team left, not only by reaching the kill goal.
         bool mtfWon = MtfKills >= _needKills || (ChaosKills < _needKills && !Player.ReadyList.Any(r => r.IsChaos));
+        SetWinners(Player.ReadyList.Where(r => mtfWon ? r.IsNTF : r.IsChaos));
         Extensions.ServerBroadcast(mtfWon ? Translation.MtfWin.Replace("{name}", Name) : Translation.ChaosWin.Replace("{name}", Name), 10);
     }
 }

@@ -18,27 +18,27 @@ instructions.
 
 ## 2. Only one mini-game shows in `ev list`
 
-Only events that do not require a map are available. This means **ProjectMER is not installed or not detected**.
+Only events that do not require a map are available. This means **MapEditorReborn is not installed or not detected**.
 
-**Fix:** Install [ProjectMER](https://github.com/Michal78900/ProjectMER) for map/schematic support.
-
-> A working build is available on my [Discord server](https://discord.gg/KmpA8cfaSA).
-
----
-
-## 3. "ProjectMER was not detected"
-
-ProjectMER is required for map-based events to load.
-
-**Fix:** Install [ProjectMER](https://github.com/Michal78900/ProjectMER).
+**Fix:** Install [MapEditorReborn](https://github.com/Michal78900/MapEditorReborn) for map/schematic support.
 
 > A working build is available on my [Discord server](https://discord.gg/KmpA8cfaSA).
 
 ---
 
-## 4. "You have installed an old version of ProjectMER"
+## 3. "MapEditorReborn was not detected"
 
-Your installed version of ProjectMER is outdated.
+MapEditorReborn is required for map-based events to load.
+
+**Fix:** Install [MapEditorReborn](https://github.com/Michal78900/MapEditorReborn).
+
+> A working build is available on my [Discord server](https://discord.gg/KmpA8cfaSA).
+
+---
+
+## 4. "You have installed an old version of MapEditorReborn"
+
+Your installed version of MapEditorReborn is outdated.
 
 **Fix:** Download the fixed version from my [Discord server](https://discord.gg/KmpA8cfaSA).
 

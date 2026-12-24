@@ -7,7 +7,7 @@
 - [LabApiExtensions](https://github.com/KadavasKingdom/LabApiExtensions) — required for Among Us
 - [RadioMenuAPI](https://github.com/MedveMarci/RadioMenuAPI) — required for Among Us and AutoEvent.Vote
 - [SecretLabNAudio](https://github.com/Axwabo/SecretLabNAudio) — required for music playback
-- [ProjectMER](https://github.com/Michal78900/ProjectMER) — required for map/schematic support
+- [MapEditorReborn](https://github.com/Michal78900/MapEditorReborn) — required for map/schematic support
 
 > - The AutoEvent release only contains the AutoEvent DLLs. Download every dependency from its own GitHub releases.
 > - Every Dependency installation guide can be found in their GitHub ReadMes.
@@ -16,7 +16,7 @@
 |------------------------------------------------------------------------|----------|----------------------------------------------------------------|
 | [Harmony](https://github.com/pardeike/Harmony)                         | Yes      | `0Harmony.dll`                                                 |
 | [LabApiExtensions](https://github.com/KadavasKingdom/LabApiExtensions) | No*      | `LabApiExtensions.dll` (*required for Among Us)                |
-| [ProjectMER](https://github.com/Michal78900/ProjectMER)                | Yes      | `ProjectMER.dll`, map/schematic loading                        |
+| [MapEditorReborn](https://github.com/Michal78900/MapEditorReborn)                | Yes      | `MER.dll`, map/schematic loading                        |
 | [RadioMenuAPI](https://github.com/MedveMarci/RadioMenuAPI)             | No*      | `RadioMenuAPI.dll` (*required for Among Us and AutoEvent.Vote) |
 | [SecretLabNAudio](https://github.com/Axwabo/SecretLabNAudio)           | Yes      | `SecretLabNAudio.zip`, music playback                          |
 
@@ -30,14 +30,14 @@ the dependencies' own releases:
 - `0Harmony.dll` (skip if you already have Harmony installed)
 - `RadioMenuAPI.dll`
 - `LabApiExtensions.dll`
-- `ProjectMER.dll`
+- `MER.dll`
 - `SecretLabNAudio.zip`
 
 ---
 
 ## Step 2 — Install Files
 
-**Plugin DLLs** — place `AutoEvent.dll`, `RadioMenuAPI.dll`, `LabApiExtensions.dll` and `ProjectMER.dll` in:
+**Plugin DLLs** — place `AutoEvent.dll`, `RadioMenuAPI.dll`, `LabApiExtensions.dll` and `MER.dll` in:
 
 ```
 Windows: %AppData%\SCP Secret Laboratory\LabAPI\plugins\global\

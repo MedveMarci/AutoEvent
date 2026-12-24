@@ -1,11 +1,11 @@
 ﻿using System;
 using System.Diagnostics;
-using System.IO;
+using AutoEvent.ApiFeatures;
 using HarmonyLib;
 
 namespace AutoEvent.Patches;
 
-[HarmonyPatch(typeof(ProjectMER.ProjectMER), nameof(ProjectMER.ProjectMER.SchematicsDir), MethodType.Getter)]
+[HarmonyPatch(typeof(MER.MER), nameof(MER.MER.SchematicsDir), MethodType.Getter)]
 public class SchematicMerPatch
 {
     public static bool Prefix(ref string __result)
@@ -25,7 +25,7 @@ public class SchematicMerPatch
 
             if (!declaringType.Assembly.GetName().Name.Contains("AutoEvent"))
                 continue;
-            __result = Path.Combine(AutoEvent.Singleton.Config.SchematicsDirectoryPath, "ProjectMER");
+            __result = SchematicManager.SchematicsPath;
             return false;
         }
 

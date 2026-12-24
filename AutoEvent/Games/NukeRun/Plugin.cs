@@ -37,7 +37,7 @@ public class Plugin : Event<Config, Translation>, IEventSound
     {
         EventHandler = new EventHandler(this);
         PlayerEvents.Joined += EventHandler.OnJoined;
-        ServerEvents.CassieAnnouncing += EventHandler.OnAnnoucingScpTermination;
+        ServerEvents.CassieQueuingScpTermination += EventHandler.OnAnnoucingScpTermination;
         Scp173Events.CreatingTantrum += EventHandler.OnPlacingTantrum;
         Scp173Events.BreakneckSpeedChanging += EventHandler.OnUsingBreakneckSpeeds;
     }
@@ -45,7 +45,7 @@ public class Plugin : Event<Config, Translation>, IEventSound
     protected override void UnregisterEvents()
     {
         PlayerEvents.Joined -= EventHandler.OnJoined;
-        ServerEvents.CassieAnnouncing -= EventHandler.OnAnnoucingScpTermination;
+        ServerEvents.CassieQueuingScpTermination -= EventHandler.OnAnnoucingScpTermination;
         Scp173Events.CreatingTantrum -= EventHandler.OnPlacingTantrum;
         Scp173Events.BreakneckSpeedChanging -= EventHandler.OnUsingBreakneckSpeeds;
         EventHandler = null;

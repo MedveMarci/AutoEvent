@@ -13,7 +13,7 @@ namespace AutoEvent.Vote;
 
 public class AutoEventVote : Plugin<Config>
 {
-    private static readonly Version RequiredRadioMenuApiVersion = new(1, 4, 0);
+    private static readonly Version RequiredRadioMenuApiVersion = new(1,5,0,1);
 
     private bool _enabled;
 
@@ -23,7 +23,7 @@ public class AutoEventVote : Plugin<Config>
 
     public override string Author => "MedveMarci";
 
-    public override Version Version { get; } = new(2, 0, 0);
+    public override Version Version { get; } = new(2, 1, 0, 1);
 
     public override Version RequiredApiVersion { get; } = new(LabApiProperties.CompiledVersion);
 

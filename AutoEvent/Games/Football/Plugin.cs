@@ -135,6 +135,8 @@ public class Plugin : Event<Config, Translation>, IEventSound, IEventMap
 
     protected override void OnFinished()
     {
+        SetWinners(_bluePoints == _redPoints ? [] : Player.ReadyList.Where(r => _bluePoints > _redPoints ? r.IsNTF : r.RoleBase.Team == Team.ClassD));
+
         if (_bluePoints > _redPoints)
             Extensions.ServerBroadcast($"{Translation.BlueWins}", 10);
         else if (_redPoints > _bluePoints)

@@ -1,5 +1,37 @@
 # Changelog
 
+## [11.0.0-beta.1]
+
+> [!CAUTION]
+> **This is a breaking update.** It only works on SCP:SL 15.0, and it needs MapEditorReborn instead of ProjectMER.
+
+**How to update:**
+
+1. Delete `ProjectMER.dll` and install `MER.dll` from
+   [MapEditorReborn](https://github.com/Michal78900/MapEditorReborn/releases/latest).
+2. Update the other dependencies made for SCP:SL 15.0 (SecretLabNAudio, LabApiExtensions,
+   RadioMenuAPI).
+3. The schematics of AutoEvent are moved from `AutoEvent/Schematics/ProjectMER` to `AutoEvent/Schematics/MapEditorReborn`
+   automatically on the first start, you don't have to re-download them. If you have maps or schematics of your own in
+   `configs/ProjectMER`, move them to `configs/MER` yourself: MapEditorReborn uses that folder.
+
+### Added
+
+- `EventManager.EventFinished` for other plugins: ran when a mini-game finishes. If it's stopped with `ev stop` it doesn't get called.
+- `SetWinners` for custom mini-games: sets who won. Without it, every player who is still alive at the end is a winner.
+
+### Changed
+
+- **ProjectMER was replaced by MapEditorReborn**.
+- The schematics folder of AutoEvent is now `Schematics/MapEditorReborn` instead of `Schematics/ProjectMER`.
+- Updated to SCP:SL 15.0 and LabAPI 2.0.0.
+- Friendly fire is now turned off during mini-games where `enable_friendly_fire` is `Default`. Before, the setting of the
+  server was kept.
+- AutoEvent.Vote **2.1.0.1**: updated to LabAPI 2.0.0.
+- AutoEvent.AutoRun **1.1.0.1**: updated to LabAPI 2.0.0.
+- Nuke Run: only the SCP termination announcements of C.A.S.S.I.E. are blocked, not every announcement that contains the
+  words "SCP" and "CONTAINED".
+
 ## [10.3.0]
 
 ### Added

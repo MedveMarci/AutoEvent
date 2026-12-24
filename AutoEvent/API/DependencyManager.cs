@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using AutoEvent.ApiFeatures;
+using AutoEvent.Integrations.MapEditor;
 using AutoEvent.Interfaces;
 using LabApi.Loader;
 
@@ -12,7 +13,7 @@ internal static class DependencyManager
     private static readonly List<string> Dependencies =
     [
         "SecretLabNAudio",
-        "ProjectMER"
+        "MER"
     ];
 
     private static bool IsLoaded(string name)
@@ -31,7 +32,8 @@ internal static class DependencyManager
 
         foreach (string dep in Dependencies)
         {
-            if (IsLoaded(dep))
+            // MER needs an exact match: "mer" is also part of ProjectMER, MEROptimizer and RespawnTimer.
+            if (dep == "MER" ? MapSystemIntegration.AnyLoaded : IsLoaded(dep))
             {
                 LogManager.Info($"  [OK] {dep} is loaded.");
                 continue;

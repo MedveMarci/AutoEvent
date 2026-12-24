@@ -9,6 +9,7 @@ using AutoEvent.Interfaces;
 using LabApi.Features.Wrappers;
 using LightContainmentZoneDecontamination;
 using MEC;
+using PlayerRoles;
 
 namespace AutoEvent.Interfaces
 {
@@ -25,6 +26,10 @@ namespace AutoEvent.Interfaces
 
         private bool _cleanupRun;
         private bool _stopped;
+
+        private readonly List<Player> _winners = [];
+        private bool _winnersDecided;
+        private int _playersAtStart;
 
         public abstract string Name { get; set; }
 
@@ -131,6 +136,29 @@ namespace AutoEvent.Interfaces
         }
 
         protected abstract void OnStart();
+        
+        protected void SetWinners(IEnumerable<Player> winners)
+        {
+            _winners.Clear();
+            if (winners != null)
+                _winners.AddRange(winners.Where(p => p != null).Distinct());
+            _winnersDecided = true;
+        }
+
+        private static List<Player> Participants()
+        {
+            List<RoleTypeId> ignored = AutoEvent.Singleton?.Config?.IgnoredRoles;
+            return [.. Player.ReadyList.Where(p => ignored == null || !ignored.Contains(p.Role))];
+        }
+
+        private void ReportWinners()
+        {
+            List<Player> winners = _winnersDecided
+                ? [.. _winners.Where(p => p is { IsReady: true })]
+                : [.. Participants().Where(p => p.IsAlive)];
+
+            EventManager.RaiseEventFinished(this, [.. winners.Select(p => p.UserId)], _playersAtStart);
+        }
 
         protected virtual void RegisterEvents()
         { }
@@ -229,12 +257,15 @@ namespace AutoEvent.Interfaces
             KillLoop = false;
             _cleanupRun = false;
             _stopped = false;
+            _winners.Clear();
+            _winnersDecided = false;
+            _playersAtStart = Participants().Count;
             AutoEvent.InternalEventManager.CurrentEvent = this;
             EventTime = TimeSpan.Zero;
             StartTime = DateTime.UtcNow;
             DeadmanSwitch.IsDeadmanSwitchEnabled = false;
             SpawnProtectionSystem.DisableSpawnProtection();
-            Decontamination.Status = DecontaminationController.DecontaminationStatus.Disabled;
+            Decontamination.Status = DecontaminationStatus.Disabled;
 
             if (RespawnWaves.MiniChaosWave != null)
                 RespawnWaves.MiniChaosWave.IsForcefullyPaused = true;
@@ -253,7 +284,7 @@ namespace AutoEvent.Interfaces
                     case FriendlyFireSettings.Enable:
                         FriendlyFireSystem.EnableFriendlyFire();
                         break;
-                    case FriendlyFireSettings.Disable:
+                    default:
                         FriendlyFireSystem.DisableFriendlyFire();
                         break;
                 }
@@ -319,6 +350,15 @@ namespace AutoEvent.Interfaces
             catch (Exception e)
             {
                 LogManager.Error($"Caught an exception at Event.OnFinished().\n{e}");
+            }
+
+            try
+            {
+                ReportWinners();
+            }
+            catch (Exception e)
+            {
+                LogManager.Error($"Caught an exception while reporting the winners of {Name}.\n{e}");
             }
 
             _cleanupHandle = Timing.CallDelayed(PostRoundDelay, () =>

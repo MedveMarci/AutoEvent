@@ -126,7 +126,6 @@ Checks all schematic files for updates and downloads the latest versions. This c
 
 - **Must be run after first installation** to download the required schematics
 - Cannot be run while a mini-game is running
-- Updates both ProjectMER and TME (ThousandMuse Editor) schematic formats
 - Shows how many schematics were updated and how many failed (if any)
 - All schematics are up to date if no updates are available
 

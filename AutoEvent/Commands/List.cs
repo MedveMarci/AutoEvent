@@ -50,7 +50,7 @@ internal class List : ICommand
             builder.AppendLine(!isConsole ? $"<color={color}>{ev.Name}</color> [<color=yellow>{ev.CommandName}</color>]: <color=white>{ev.Description}</color>" : $"{ev.Name} [{ev.CommandName}]: {ev.Description}");
 
         if (!EventManager.IsMerLoaded)
-            builder.AppendLine("\n<i><color=red>ProjectMER is not loaded. There are only those mini-games that don't run maps.</color></i>");
+            builder.AppendLine("\n<i><color=red>MapEditorReborn is not loaded. There are only those mini-games that don't run maps.</color></i>");
 
         if (!isConsole)
         {
